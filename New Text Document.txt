@@ -1,0 +1,58 @@
+# D:\MCP_Server\SWEMM_Server\main.py
+
+import os
+import pandas as pd
+from pyswmm import Simulation, Nodes
+from mcp.server.fastmcp import FastMCP
+
+# Initialize MCP server
+app = FastMCP("SWMM Simulation App")
+
+# File paths
+SWMM_INP_PATH = r"D:\MCP_Server\Pyswmm_project\ValenciaPyswmm\Valencia_SWMM_MODEL.inp"
+OUTPUT_DIR = r"D:\MCP_Server\Results"
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+# Helper function to get next run number
+def get_next_run_number():
+    existing = [f for f in os.listdir(OUTPUT_DIR) if f.startswith("SWMM_results_") and f.endswith(".csv")]
+    numbers = [int(f.split("_")[2].split(".")[0]) for f in existing if f.split("_")[2].split(".")[0].isdigit()]
+    return max(numbers, default=0) + 1
+    # Define MCP tool
+@app.tool(title="Run SWMM Simulation")
+def run_swmm_simulation() -> str:
+    """Run SWMM model and save results in multiple formats"""
+    results = []
+
+    with Simulation(SWMM_INP_PATH) as sim:
+        nodes = Nodes(sim)
+        for step in sim:
+            current_time = sim.current_time
+            for node in nodes:
+                results.append({
+                    "datetime": current_time.isoformat(),
+                    "node_id": node.nodeid,
+                    "depth_m": node.depth,
+                    "flooding_m3": node.flooding,
+                    "inflow_cms": node.total_inflow
+                })
+
+    df = pd.DataFrame(results)
+    run_number = get_next_run_number()
+    base_name = f"SWMM_results_{run_number}"
+
+    # Save results to multiple formats
+    df.to_csv(os.path.join(OUTPUT_DIR, f"{base_name}.csv"), index=False)
+    df.to_excel(os.path.join(OUTPUT_DIR, f"{base_name}.xlsx"), index=False)
+    df.to_json(os.path.join(OUTPUT_DIR, f"{base_name}.json"), orient="records", indent=2)
+    df.to_html(os.path.join(OUTPUT_DIR, f"{base_name}.html"), index=False)
+
+    # SHP placeholder
+    with open(os.path.join(OUTPUT_DIR, f"{base_name}.shp"), "w") as f:
+        f.write("// Placeholder for shapefile export\n")
+
+    return f" Simulation complete. Results saved as: {base_name}"
+
+# Run the server
+if __name__ == "__main__":
+    app.run()

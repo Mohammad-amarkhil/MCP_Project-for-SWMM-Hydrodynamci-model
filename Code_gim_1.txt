@@ -1,0 +1,275 @@
+"""
+MCP Server for PySWMM Flood Analysis with specific INP file path.
+
+This server allows an AI client to:
+1. Trigger a flood simulation using your specified SWMM INP model.
+2. Get a summary of flood statistics (max depth, total flooding, duration) for specific nodes.
+3. Retrieve the full link and node time-series data from the simulation.
+
+To run this server:
+1. Make sure you have PySWMM, pandas, and FastMCP installed.
+   pip install pyswmm pandas fastmcp
+2. Place this script (e.g., `swmm_mcp_server.py`) in your project directory.
+3. Ensure your `Valencia_SWMM_MODEL.inp` file is at the 'inp_path_full' specified below.
+4. Run from your terminal (in the directory of this script):
+   uv run server swmm_mcp_server stdio
+"""
+
+import os
+import pandas as pd
+from collections import defaultdict
+import time
+from datetime import datetime
+from mcp.server.fastmcp import FastMCP
+from pyswmm import Simulation, Links, Nodes
+
+# --- PySWMM Simulation Core Logic (Adapted from your provided code) ---
+
+# Configuration for the PySWMM model
+# YOUR SPECIFIC INP FILE PATH IS ADDED HERE:
+inp_path_full = r"D:\MCP_Server\Pyswmm_project\SWMM_Folder\Valencia_SWMM_MODEL.inp"
+
+# Ensure the INP file exists before starting the server
+if not os.path.exists(inp_path_full):
+    print(f"ERROR: SWMM INP file not found at {inp_path_full}")
+    print("Please ensure your 'Valencia_SWMM_MODEL.inp' is at the specified path, or update the 'inp_path_full' variable.")
+    # In a production server, you might not exit immediately but log and continue,
+    # and the tool would return an error if called. For development, exiting is clearer.
+    exit(1)
+
+
+def safe_get_attr(obj, attr, default=0):
+    """Safely get attributes that may not exist"""
+    try:
+        return getattr(obj, attr, default)
+    except AttributeError: # Catch specific error for clarity
+        return default
+    except Exception as e: # Catch any other unexpected errors
+        print(f"Warning: Could not get attribute '{attr}' from {obj}. Error: {e}")
+        return default
+
+def run_swmm_simulation_and_get_data(inp_model_path: str):
+    """
+    Runs the SWMM simulation and collects link, node, and flood data.
+    Returns raw lists of dicts for conversion to DataFrame later.
+    """
+    link_data = []
+    node_data = []
+    flood_stats = defaultdict(lambda: {
+        'max_depth': 0.0,
+        'total_flooding': 0.0,
+        'duration_min': 0.0,
+        'start_time': None,
+        'timesteps_flooded': 0
+    })
+
+    try:
+        with Simulation(inp_model_path) as sim:
+            print(f"Starting SWMM simulation for model: {inp_model_path}")
+            print(f"Simulation Start Time: {sim.start_time}, End Time: {sim.end_time}")
+
+            nodes = list(Nodes(sim))
+            links = list(Links(sim))
+
+            for step in sim:
+                current_time = sim.current_time
+
+                # Process links
+                for link in links:
+                    link_data.append({
+                        'Time': current_time.isoformat(), # Use ISO format for datetime in JSON
+                        'LinkID': link.linkid,
+                        'Depth': safe_get_attr(link, 'depth'),
+                        'Flow': safe_get_attr(link, 'flow'),
+                        'Status': safe_get_attr(link, 'status', '')
+                    })
+
+                # Process nodes with minute tracking
+                for node in nodes:
+                    node_depth = safe_get_attr(node, 'depth')
+                    node_flooding = safe_get_attr(node, 'flooding')
+
+                    node_data.append({
+                        'Time': current_time.isoformat(),
+                        'NodeID': node.nodeid,
+                        'Depth': node_depth,
+                        'Flooding': node_flooding,
+                        'Inflow': safe_get_attr(node, 'total_inflow'),
+                        'Head': safe_get_attr(node, 'head')
+                    })
+
+                    stats = flood_stats[node.nodeid]
+                    if node_flooding > 0:
+                        stats['total_flooding'] += node_flooding
+                        stats['timesteps_flooded'] += 1
+
+                        if stats['start_time'] is None:
+                            stats['start_time'] = current_time
+
+                        if node_depth > stats['max_depth']:
+                            stats['max_depth'] = node_depth
+                    else:
+                        if stats['start_time'] is not None:
+                            # Calculate duration in minutes
+                            flood_duration_min = (current_time - stats['start_time']).total_seconds() / 60
+                            stats['duration_min'] += flood_duration_min
+                            stats['start_time'] = None # Reset for next flood event at this node
+
+            # Finalize ongoing floods in minutes at the end of the simulation
+            for stats in flood_stats.values():
+                if stats['start_time'] is not None:
+                    final_flood_min = (sim.end_time - stats['start_time']).total_seconds() / 60
+                    stats['duration_min'] += final_flood_min
+
+        print(f"SWMM simulation completed for {inp_model_path}.")
+    except Exception as e:
+        print(f"Error during SWMM simulation: {e}")
+        raise # Re-raise to be caught by the MCP tool handler
+
+    return link_data, node_data, flood_stats
+
+# --- MCP Server Setup ---
+
+mcp = FastMCP("PySWMMFloodAnalysis")
+
+@mcp.tool()
+def run_swmm_flood_analysis(inp_file_override_path: str = None) -> dict:
+    """
+    Runs a SWMM simulation for flood analysis and returns key results.
+    The `inp_file_override_path` should be an absolute path or relative to the server's working directory.
+    If left empty, it will default to the pre-configured model path:
+    'D:\\MCP_Server\\Pyswmm_project\\SWMM_Folder\\Valencia_SWMM_MODEL.inp'.
+
+    Args:
+        inp_file_override_path (str, optional): An alternative absolute path to the SWMM INP model file.
+                                                If provided, this path will be used instead of the default.
+
+    Returns:
+        dict: A dictionary containing:
+            - 'summary_stats' (list of dict): Key flood statistics for each flooded node.
+            - 'all_node_data' (list of dict): All time-series data for nodes.
+            - 'all_link_data' (list of dict): All time-series data for links.
+            - 'message' (str): A status message about the simulation.
+    """
+    actual_inp_path = inp_file_override_path if inp_file_override_path else inp_path_full
+
+    if not os.path.exists(actual_inp_path):
+        return {
+            "message": f"Error: SWMM INP file not found at '{actual_inp_path}'. Please provide a valid path.",
+            "summary_stats": [],
+            "all_node_data": [],
+            "all_link_data": []
+        }
+
+    try:
+        print(f"MCP Tool: Initiating SWMM simulation using model: {actual_inp_path}")
+        links, nodes, floods = run_swmm_simulation_and_get_data(actual_inp_path)
+
+        # Prepare flood stats for the MCP response
+        flood_summary_list = []
+        for node_id, stats in floods.items():
+            if stats['timesteps_flooded'] > 0:
+                flood_summary_list.append({
+                    'NodeID': node_id,
+                    'MaxDepth_m': round(stats['max_depth'], 3),
+                    'TotalFlood_m3': round(stats['total_flooding'], 3),
+                    'FloodDuration_min': round(stats['duration_min'], 1),
+                    'FloodedTimesteps': stats['timesteps_flooded'],
+                    'AvgFloodRate_m3_per_min': round(stats['total_flooding'] / max(1, stats['timesteps_flooded']), 3)
+                })
+        
+        # Sort the flood summary by duration for better readability in AI response
+        flood_summary_list.sort(key=lambda x: x['FloodDuration_min'], reverse=True)
+
+        message = f"SWMM simulation completed successfully for '{os.path.basename(actual_inp_path)}'."
+        if not flood_summary_list:
+            message += " No flooding occurred at any node."
+        else:
+            message += f" Found flooding events at {len(flood_summary_list)} nodes."
+
+        return {
+            "message": message,
+            "summary_stats": flood_summary_list,
+            "all_node_data": nodes, # Return raw data for potential later detailed analysis by AI
+            "all_link_data": links  # Return raw data
+        }
+    except Exception as e:
+        print(f"MCP Tool Error: {e}")
+        return {
+            "message": f"An error occurred during SWMM simulation: {str(e)}. Please check the model file or server logs.",
+            "summary_stats": [],
+            "all_node_data": [],
+            "all_link_data": []
+        }
+
+@mcp.tool()
+def analyze_flood_statistics(node_id: str = None, min_duration_minutes: float = 0.0) -> list:
+    """
+    Analyzes and retrieves flood statistics from the most recent simulation results.
+    This tool implicitly re-runs the simulation to get up-to-date flood data.
+
+    Args:
+        node_id (str, optional): The ID of a specific node to get flood statistics for.
+                                 If None, returns stats for all nodes that flooded.
+        min_duration_minutes (float, optional): Filter results to only include nodes
+                                                that flooded for at least this duration (in minutes).
+
+    Returns:
+        list: A list of dictionaries, each containing flood statistics for a node.
+              Returns an empty list if no simulation has been run or no floods match criteria.
+    """
+    try:
+        # This implicitly re-runs the simulation to get fresh data.
+        # For performance in a real scenario, consider caching results from run_swmm_flood_analysis.
+        _, _, floods_raw = run_swmm_simulation_and_get_data(inp_path_full)
+        
+        # Convert raw floods data to a list of dicts similar to what run_swmm_flood_analysis returns
+        flood_summary_list = []
+        for node_id_key, stats in floods_raw.items():
+            if stats['timesteps_flooded'] > 0:
+                flood_summary_list.append({
+                    'NodeID': node_id_key,
+                    'MaxDepth_m': round(stats['max_depth'], 3),
+                    'TotalFlood_m3': round(stats['total_flooding'], 3),
+                    'FloodDuration_min': round(stats['duration_min'], 1),
+                    'FloodedTimesteps': stats['timesteps_flooded'],
+                    'AvgFloodRate_m3_per_min': round(stats['total_flooding'] / max(1, stats['timesteps_flopped']), 3)
+                })
+
+        filtered_stats = []
+        for stats in flood_summary_list:
+            if (node_id is None or stats['NodeID'].lower() == node_id.lower()) and \
+               (stats['FloodDuration_min'] >= min_duration_minutes):
+                filtered_stats.append(stats)
+
+        filtered_stats.sort(key=lambda x: x['FloodDuration_min'], reverse=True)
+        return filtered_stats
+    except Exception as e:
+        return [{"message": f"Error retrieving flood statistics: {str(e)}. Ensure the SWMM model is valid."}]
+
+
+@mcp.resource("swmm-data://simulation/{simulation_id}/nodes")
+def get_node_timeseries_data(simulation_id: str) -> list:
+    """
+    Placeholder for retrieving detailed node time-series data for a given simulation ID.
+    In a real application, 'simulation_id' would refer to a cached result.
+    For this example, it currently just informs that this functionality would be here.
+    """
+    return [{"message": f"Detailed node time-series data for simulation ID '{simulation_id}' "
+                         "would be available here if data was cached. "
+                         "Please run 'run_swmm_flood_analysis' to get current data."}]
+
+@mcp.resource("swmm-data://simulation/{simulation_id}/links")
+def get_link_timeseries_data(simulation_id: str) -> list:
+    """
+    Placeholder for retrieving detailed link time-series data for a given simulation ID.
+    Similar to node data, this would access cached results.
+    """
+    return [{"message": f"Detailed link time-series data for simulation ID '{simulation_id}' "
+                         "would be available here if data was cached. "
+                         "Please run 'run_swmm_flood_analysis' to get current data."}]
+
+
+if __name__ == "__main__":
+    print(f"PySWMM MCP Server starting. Using INP at: {inp_path_full}")
+    mcp.run_stdio()

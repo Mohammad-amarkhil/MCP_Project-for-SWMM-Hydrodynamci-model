@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_70d525fc10f29e75112751896af48044 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_70d525fc10f29e75112751896af48044" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_70d525fc10f29e75112751896af48044 = L.map(
+                "map_70d525fc10f29e75112751896af48044",
+                {
+                    center: [39.45557107765976, -0.4001165495685358],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_2ca59ca5fa492d87ddd8f0f20137041f = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_2ca59ca5fa492d87ddd8f0f20137041f.addTo(map_70d525fc10f29e75112751896af48044);
+        
+    
+        function geo_json_3f0672346db92057477bdecd92871885_pointToLayer(feature, latlng) {
+            var opts = {
+};
+            
+            const iconOptions = {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            const iconRootAlias = L.AwesomeMarkers
+            opts.icon = new iconRootAlias.Icon(iconOptions)
+            
+            return new L.Marker(latlng, opts)
+        }
+
+        function geo_json_3f0672346db92057477bdecd92871885_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_3f0672346db92057477bdecd92871885 = L.geoJson(null, {
+                onEachFeature: geo_json_3f0672346db92057477bdecd92871885_onEachFeature,
+            
+                pointToLayer: geo_json_3f0672346db92057477bdecd92871885_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_3f0672346db92057477bdecd92871885_add (data) {
+            geo_json_3f0672346db92057477bdecd92871885
+                .addData(data);
+        }
+            geo_json_3f0672346db92057477bdecd92871885_add({"bbox": [-0.46340372534360097, 39.42378361516984, -0.3294690924788628, 39.500170737079635], "features": [{"bbox": [-0.3294690924788628, 39.42378361516984, -0.3294690924788628, 39.42378361516984], "geometry": {"coordinates": [-0.3294690924788628, 39.42378361516984], "type": "Point"}, "id": "41", "properties": {"Lat": 39.42378361516984, "Lon": -0.3294690924788628, "NodeID": "OUT1", "X_Coord": 729876.458, "Y_Coord": 4367209.492, "duration_min": 0.0, "max_depth": 0.0, "timesteps_flooded": 0, "total_flooding": 0.0}, "type": "Feature"}, {"bbox": [-0.46340372534360097, 39.500170737079635, -0.46340372534360097, 39.500170737079635], "geometry": {"coordinates": [-0.46340372534360097, 39.500170737079635], "type": "Point"}, "id": "42", "properties": {"Lat": 39.500170737079635, "Lon": -0.46340372534360097, "NodeID": "Storage", "X_Coord": 718107.259, "Y_Coord": 4375355.572, "duration_min": 0.0, "max_depth": 0.0, "timesteps_flooded": 0, "total_flooding": 0.0}, "type": "Feature"}], "type": "FeatureCollection"});
+        geo_json_3f0672346db92057477bdecd92871885.setStyle(function(feature) {return feature.properties.style;});
+
+        
+    
+    geo_json_3f0672346db92057477bdecd92871885.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["NodeID"];
+    let aliases = ["Node ID"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_3f0672346db92057477bdecd92871885.addTo(map_70d525fc10f29e75112751896af48044);
+        
+    
+        function geo_json_9ef5f2afd35899e4e39f70d0bf7e7c21_pointToLayer(feature, latlng) {
+            var opts = {
+};
+            
+            const iconOptions = {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            const iconRootAlias = L.AwesomeMarkers
+            opts.icon = new iconRootAlias.Icon(iconOptions)
+            
+            return new L.Marker(latlng, opts)
+        }
+
+        function geo_json_9ef5f2afd35899e4e39f70d0bf7e7c21_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_9ef5f2afd35899e4e39f70d0bf7e7c21 = L.geoJson(null, {
+                onEachFeature: geo_json_9ef5f2afd35899e4e39f70d0bf7e7c21_onEachFeature,
+            
+                pointToLayer: geo_json_9ef5f2afd35899e4e39f70d0bf7e7c21_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_9ef5f2afd35899e4e39f70d0bf7e7c21_add (data) {
+            geo_json_9ef5f2afd35899e4e39f70d0bf7e7c21
+                .addData(data);
+        }
+            geo_json_9ef5f2afd35899e4e39f70d0bf7e7c21_add({"bbox": [-0.46119622637993796, 39.425896658852245, -0.3362894392454656, 39.49880614738234], "features": [{"bbox": [-0.46119622637993796, 39.49880614738234, -0.46119622637993796, 39.49880614738234], "geometry": {"coordinates": [-0.46119622637993796, 39.49880614738234], "type": "Point"}, "id": "0", "properties": {"Lat": 39.49880614738234, "Lon": -0.46119622637993796, "NodeID": "J1", "X_Coord": 718301.365, "Y_Coord": 4375209.452, "duration_min": 4284.0, "max_depth": 12.454799900963737, "timesteps_flooded": 4284, "total_flooding": 777025.2719317708}, "type": "Feature"}, {"bbox": [-0.457442640873841, 39.49859859643979, -0.457442640873841, 39.49859859643979], "geometry": {"coordinates": [-0.457442640873841, 39.49859859643979], "type": "Point"}, "id": "1", "properties": {"Lat": 39.49859859643979, "Lon": -0.457442640873841, "NodeID": "J2", "X_Coord": 718624.812, "Y_Coord": 4375195.524, "duration_min": 4365.0, "max_depth": 12.190300412857658, "timesteps_flooded": 4365, "total_flooding": 623508.8353467087}, "type": "Feature"}, {"bbox": [-0.4537136275529562, 39.4965883195196, -0.4537136275529562, 39.4965883195196], "geometry": {"coordinates": [-0.4537136275529562, 39.4965883195196], "type": "Point"}, "id": "2", "properties": {"Lat": 39.4965883195196, "Lon": -0.4537136275529562, "NodeID": "J3", "X_Coord": 718951.808, "Y_Coord": 4374981.444, "duration_min": 4900.0, "max_depth": 12.147244482863824, "timesteps_flooded": 4900, "total_flooding": 662069.9375789411}, "type": "Feature"}, {"bbox": [-0.45187438678172714, 39.49362156782344, -0.45187438678172714, 39.49362156782344], "geometry": {"coordinates": [-0.45187438678172714, 39.49362156782344], "type": "Point"}, "id": "3", "properties": {"Lat": 39.49362156782344, "Lon": -0.45187438678172714, "NodeID": "J4", "X_Coord": 719119.303, "Y_Coord": 4374656.605, "duration_min": 3823.0, "max_depth": 12.154817929056893, "timesteps_flooded": 3823, "total_flooding": 1591363.463137092}, "type": "Feature"}, {"bbox": [-0.45162941713793353, 39.49332659637589, -0.45162941713793353, 39.49332659637589], "geometry": {"coordinates": [-0.45162941713793353, 39.49332659637589], "type": "Point"}, "id": "4", "properties": {"Lat": 39.49332659637589, "Lon": -0.45162941713793353, "NodeID": "J5", "X_Coord": 719141.298, "Y_Coord": 4374624.459, "duration_min": 2809.0, "max_depth": 12.366258640328502, "timesteps_flooded": 2809, "total_flooding": 1544187.8608845652}, "type": "Feature"}, {"bbox": [-0.4483645768768659, 39.49061811525677, -0.4483645768768659, 39.49061811525677], "geometry": {"coordinates": [-0.4483645768768659, 39.49061811525677], "type": "Point"}, "id": "5", "properties": {"Lat": 39.49061811525677, "Lon": -0.4483645768768659, "NodeID": "J6", "X_Coord": 719430.607, "Y_Coord": 4374331.766, "duration_min": 4620.0, "max_depth": 11.073711575722026, "timesteps_flooded": 4620, "total_flooding": 555770.1007584761}, "type": "Feature"}, {"bbox": [-0.44521093700950726, 39.48702794831905, -0.44521093700950726, 39.48702794831905], "geometry": {"coordinates": [-0.44521093700950726, 39.48702794831905], "type": "Point"}, "id": "6", "properties": {"Lat": 39.48702794831905, "Lon": -0.44521093700950726, "NodeID": "J7", "X_Coord": 719713.15, "Y_Coord": 4373940.943, "duration_min": 4994.0, "max_depth": 11.706408742437699, "timesteps_flooded": 4994, "total_flooding": 640433.5393113041}, "type": "Feature"}, {"bbox": [-0.4411590180846112, 39.48541461016715, -0.4411590180846112, 39.48541461016715], "geometry": {"coordinates": [-0.4411590180846112, 39.48541461016715], "type": "Point"}, "id": "7", "properties": {"Lat": 39.48541461016715, "Lon": -0.4411590180846112, "NodeID": "J8", "X_Coord": 720066.751, "Y_Coord": 4373771.756, "duration_min": 4932.0, "max_depth": 11.492597111459888, "timesteps_flooded": 4932, "total_flooding": 721210.2739909308}, "type": "Feature"}, {"bbox": [-0.43403184026543007, 39.483992379122284, -0.43403184026543007, 39.483992379122284], "geometry": {"coordinates": [-0.43403184026543007, 39.483992379122284], "type": "Point"}, "id": "8", "properties": {"Lat": 39.483992379122284, "Lon": -0.43403184026543007, "NodeID": "J9", "X_Coord": 720684.284, "Y_Coord": 4373631.331, "duration_min": 5403.0, "max_depth": 11.875924373156087, "timesteps_flooded": 5403, "total_flooding": 526524.1157780505}, "type": "Feature"}, {"bbox": [-0.43333328414156536, 39.48373308197535, -0.43333328414156536, 39.48373308197535], "geometry": {"coordinates": [-0.43333328414156536, 39.48373308197535], "type": "Point"}, "id": "9", "properties": {"Lat": 39.48373308197535, "Lon": -0.43333328414156536, "NodeID": "J10", "X_Coord": 720745.191, "Y_Coord": 4373604.261, "duration_min": 5331.0, "max_depth": 12.706787776843564, "timesteps_flooded": 5331, "total_flooding": 278364.91564885504}, "type": "Feature"}, {"bbox": [-0.43153236208446194, 39.481894761648554, -0.43153236208446194, 39.481894761648554], "geometry": {"coordinates": [-0.43153236208446194, 39.481894761648554], "type": "Point"}, "id": "10", "properties": {"Lat": 39.481894761648554, "Lon": -0.43153236208446194, "NodeID": "J11", "X_Coord": 720905.919, "Y_Coord": 4373404.621, "duration_min": 5346.0, "max_depth": 12.317594653485786, "timesteps_flooded": 5346, "total_flooding": 300958.3757535048}, "type": "Feature"}, {"bbox": [-0.43136502656741943, 39.481631950145164, -0.43136502656741943, 39.481631950145164], "geometry": {"coordinates": [-0.43136502656741943, 39.481631950145164], "type": "Point"}, "id": "11", "properties": {"Lat": 39.481631950145164, "Lon": -0.43136502656741943, "NodeID": "J12", "X_Coord": 720921.145, "Y_Coord": 4373375.859, "duration_min": 4876.0, "max_depth": 12.470701949835968, "timesteps_flooded": 4876, "total_flooding": 932969.1444189248}, "type": "Feature"}, {"bbox": [-0.42289605644948647, 39.47001008750797, -0.42289605644948647, 39.47001008750797], "geometry": {"coordinates": [-0.42289605644948647, 39.47001008750797], "type": "Point"}, "id": "12", "properties": {"Lat": 39.47001008750797, "Lon": -0.42289605644948647, "NodeID": "J13", "X_Coord": 721686.547, "Y_Coord": 4372106.624, "duration_min": 5226.0, "max_depth": 10.225334226092986, "timesteps_flooded": 5226, "total_flooding": 1168198.5487865116}, "type": "Feature"}, {"bbox": [-0.42253344193275, 39.46924466177443, -0.42253344193275, 39.46924466177443], "geometry": {"coordinates": [-0.42253344193275, 39.46924466177443], "type": "Point"}, "id": "13", "properties": {"Lat": 39.46924466177443, "Lon": -0.42253344193275, "NodeID": "J14", "X_Coord": 721720.175, "Y_Coord": 4372022.553, "duration_min": 3544.0, "max_depth": 10.245353961536397, "timesteps_flooded": 3544, "total_flooding": 696973.871738278}, "type": "Feature"}, {"bbox": [-0.41732830263013815, 39.46246413258254, -0.41732830263013815, 39.46246413258254], "geometry": {"coordinates": [-0.41732830263013815, 39.46246413258254], "type": "Point"}, "id": "14", "properties": {"Lat": 39.46246413258254, "Lon": -0.41732830263013815, "NodeID": "J15", "X_Coord": 722189.572, "Y_Coord": 4371282.729, "duration_min": 2699.0, "max_depth": 8.753710361584863, "timesteps_flooded": 2699, "total_flooding": 410168.1705073499}, "type": "Feature"}, {"bbox": [-0.4154258851430408, 39.45974574920553, -0.4154258851430408, 39.45974574920553], "geometry": {"coordinates": [-0.4154258851430408, 39.45974574920553], "type": "Point"}, "id": "15", "properties": {"Lat": 39.45974574920553, "Lon": -0.4154258851430408, "NodeID": "J16", "X_Coord": 722361.917, "Y_Coord": 4370985.678, "duration_min": 4133.0, "max_depth": 10.268206952803833, "timesteps_flooded": 4133, "total_flooding": 706013.2961061248}, "type": "Feature"}, {"bbox": [-0.4151302834856579, 39.459373108963305, -0.4151302834856579, 39.459373108963305], "geometry": {"coordinates": [-0.4151302834856579, 39.459373108963305], "type": "Point"}, "id": "16", "properties": {"Lat": 39.459373108963305, "Lon": -0.4151302834856579, "NodeID": "J17", "X_Coord": 722388.539, "Y_Coord": 4370945.044, "duration_min": 3171.0, "max_depth": 10.648752717440997, "timesteps_flooded": 3171, "total_flooding": 805751.0186019654}, "type": "Feature"}, {"bbox": [-0.4099465850365924, 39.45249174232448, -0.4099465850365924, 39.45249174232448], "geometry": {"coordinates": [-0.4099465850365924, 39.45249174232448], "type": "Point"}, "id": "17", "properties": {"Lat": 39.45249174232448, "Lon": -0.4099465850365924, "NodeID": "J18", "X_Coord": 722856.534, "Y_Coord": 4370194.01, "duration_min": 4618.0, "max_depth": 10.987582967353244, "timesteps_flooded": 4618, "total_flooding": 2120114.964134671}, "type": "Feature"}, {"bbox": [-0.40962223849813784, 39.4520174583663, -0.40962223849813784, 39.4520174583663], "geometry": {"coordinates": [-0.40962223849813784, 39.4520174583663], "type": "Point"}, "id": "18", "properties": {"Lat": 39.4520174583663, "Lon": -0.40962223849813784, "NodeID": "J19", "X_Coord": 722885.959, "Y_Coord": 4370142.166, "duration_min": 2999.0, "max_depth": 11.156820627944152, "timesteps_flooded": 2999, "total_flooding": 1910982.8042591163}, "type": "Feature"}, {"bbox": [-0.40443177081231185, 39.444908486518734, -0.40443177081231185, 39.444908486518734], "geometry": {"coordinates": [-0.40443177081231185, 39.444908486518734], "type": "Point"}, "id": "19", "properties": {"Lat": 39.444908486518734, "Lon": -0.40443177081231185, "NodeID": "J20", "X_Coord": 723355.355, "Y_Coord": 4369365.911, "duration_min": 3826.0, "max_depth": 11.941648280490043, "timesteps_flooded": 3826, "total_flooding": 1432449.8994288016}, "type": "Feature"}, {"bbox": [-0.4042329408268367, 39.4445632228428, -0.4042329408268367, 39.4445632228428], "geometry": {"coordinates": [-0.4042329408268367, 39.4445632228428], "type": "Point"}, "id": "20", "properties": {"Lat": 39.4445632228428, "Lon": -0.4042329408268367, "NodeID": "J21", "X_Coord": 723373.571, "Y_Coord": 4369328.079, "duration_min": 2792.0, "max_depth": 11.96345041554421, "timesteps_flooded": 2792, "total_flooding": 1203920.7824730263}, "type": "Feature"}, {"bbox": [-0.40048978469705915, 39.44146266205418, -0.40048978469705915, 39.44146266205418], "geometry": {"coordinates": [-0.40048978469705915, 39.44146266205418], "type": "Point"}, "id": "21", "properties": {"Lat": 39.44146266205418, "Lon": -0.40048978469705915, "NodeID": "J22", "X_Coord": 723705.651, "Y_Coord": 4368993.197, "duration_min": 4280.0, "max_depth": 12.319950216366964, "timesteps_flooded": 4280, "total_flooding": 750960.0687893108}, "type": "Feature"}, {"bbox": [-0.3963413730086892, 39.43919864005181, -0.3963413730086892, 39.43919864005181], "geometry": {"coordinates": [-0.3963413730086892, 39.43919864005181], "type": "Point"}, "id": "22", "properties": {"Lat": 39.43919864005181, "Lon": -0.3963413730086892, "NodeID": "J23", "X_Coord": 724069.958, "Y_Coord": 4368752.193, "duration_min": 3335.0, "max_depth": 11.747876097110016, "timesteps_flooded": 3335, "total_flooding": 1014684.0263680965}, "type": "Feature"}, {"bbox": [-0.39579490729098993, 39.43900968027393, -0.39579490729098993, 39.43900968027393], "geometry": {"coordinates": [-0.39579490729098993, 39.43900968027393], "type": "Point"}, "id": "23", "properties": {"Lat": 39.43900968027393, "Lon": -0.39579490729098993, "NodeID": "J24", "X_Coord": 724117.599, "Y_Coord": 4368732.577, "duration_min": 2752.0, "max_depth": 12.090827448467385, "timesteps_flooded": 2752, "total_flooding": 998334.58990821}, "type": "Feature"}, {"bbox": [-0.39006958891799803, 39.437568469707365, -0.39006958891799803, 39.437568469707365], "geometry": {"coordinates": [-0.39006958891799803, 39.437568469707365], "type": "Point"}, "id": "24", "properties": {"Lat": 39.437568469707365, "Lon": -0.39006958891799803, "NodeID": "J25", "X_Coord": 724615.018, "Y_Coord": 4368586.854, "duration_min": 3356.0, "max_depth": 12.14888430076047, "timesteps_flooded": 3356, "total_flooding": 423250.6506934553}, "type": "Feature"}, {"bbox": [-0.3897313127651683, 39.43747251489072, -0.3897313127651683, 39.43747251489072], "geometry": {"coordinates": [-0.3897313127651683, 39.43747251489072], "type": "Point"}, "id": "25", "properties": {"Lat": 39.43747251489072, "Lon": -0.3897313127651683, "NodeID": "J26", "X_Coord": 724644.443, "Y_Coord": 4368577.046, "duration_min": 3737.0, "max_depth": 13.279391073119536, "timesteps_flooded": 3737, "total_flooding": 241768.87009832382}, "type": "Feature"}, {"bbox": [-0.387093746914821, 39.437047180129916, -0.387093746914821, 39.437047180129916], "geometry": {"coordinates": [-0.387093746914821, 39.437047180129916], "type": "Point"}, "id": "26", "properties": {"Lat": 39.437047180129916, "Lon": -0.387093746914821, "NodeID": "J27", "X_Coord": 724872.836, "Y_Coord": 4368536.411, "duration_min": 3765.0, "max_depth": 12.869458645217488, "timesteps_flooded": 3765, "total_flooding": 685885.9404632011}, "type": "Feature"}, {"bbox": [-0.38672153691771033, 39.43698832701621, -0.38672153691771033, 39.43698832701621], "geometry": {"coordinates": [-0.38672153691771033, 39.43698832701621], "type": "Point"}, "id": "27", "properties": {"Lat": 39.43698832701621, "Lon": -0.38672153691771033, "NodeID": "J28", "X_Coord": 724905.063, "Y_Coord": 4368530.807, "duration_min": 3162.0, "max_depth": 13.129837168135273, "timesteps_flooded": 3162, "total_flooding": 1028037.1960175367}, "type": "Feature"}, {"bbox": [-0.373499201337988, 39.43579407215518, -0.373499201337988, 39.43579407215518], "geometry": {"coordinates": [-0.373499201337988, 39.43579407215518], "type": "Point"}, "id": "28", "properties": {"Lat": 39.43579407215518, "Lon": -0.373499201337988, "NodeID": "J29", "X_Coord": 726047.027, "Y_Coord": 4368431.323, "duration_min": 3319.0, "max_depth": 13.520507984642343, "timesteps_flooded": 3319, "total_flooding": 1540809.3017977215}, "type": "Feature"}, {"bbox": [-0.3730442656210226, 39.43577117019271, -0.3730442656210226, 39.43577117019271], "geometry": {"coordinates": [-0.3730442656210226, 39.43577117019271], "type": "Point"}, "id": "29", "properties": {"Lat": 39.43577117019271, "Lon": -0.3730442656210226, "NodeID": "J30", "X_Coord": 726086.26, "Y_Coord": 4368429.922, "duration_min": 2291.0, "max_depth": 13.524654928634883, "timesteps_flooded": 2291, "total_flooding": 1057764.67669248}, "type": "Feature"}, {"bbox": [-0.37057678095546415, 39.4355891474656, -0.37057678095546415, 39.4355891474656], "geometry": {"coordinates": [-0.37057678095546415, 39.4355891474656], "type": "Point"}, "id": "30", "properties": {"Lat": 39.4355891474656, "Lon": -0.37057678095546415, "NodeID": "J31", "X_Coord": 726299.24, "Y_Coord": 4368415.91, "duration_min": 2896.0, "max_depth": 13.52420835398279, "timesteps_flooded": 2896, "total_flooding": 286707.41436362563}, "type": "Feature"}, {"bbox": [-0.37003957522913505, 39.435589615426046, -0.37003957522913505, 39.435589615426046], "geometry": {"coordinates": [-0.37003957522913505, 39.435589615426046], "type": "Point"}, "id": "31", "properties": {"Lat": 39.435589615426046, "Lon": -0.37003957522913505, "NodeID": "J32", "X_Coord": 726345.479, "Y_Coord": 4368417.311, "duration_min": 3242.0, "max_depth": 13.862947116730327, "timesteps_flooded": 3242, "total_flooding": 548041.5637422686}, "type": "Feature"}, {"bbox": [-0.36286684289795673, 39.43499792555922, -0.36286684289795673, 39.43499792555922], "geometry": {"coordinates": [-0.36286684289795673, 39.43499792555922], "type": "Point"}, "id": "32", "properties": {"Lat": 39.43499792555922, "Lon": -0.36286684289795673, "NodeID": "J33", "X_Coord": 726964.801, "Y_Coord": 4368369.671, "duration_min": 3700.0, "max_depth": 13.879455749124675, "timesteps_flooded": 3700, "total_flooding": 845535.6008351943}, "type": "Feature"}, {"bbox": [-0.358604452418756, 39.43363883839551, -0.358604452418756, 39.43363883839551], "geometry": {"coordinates": [-0.358604452418756, 39.43363883839551], "type": "Point"}, "id": "33", "properties": {"Lat": 39.43363883839551, "Lon": -0.358604452418756, "NodeID": "J34", "X_Coord": 727336.115, "Y_Coord": 4368229.552, "duration_min": 3480.0, "max_depth": 13.012482097276557, "timesteps_flooded": 3480, "total_flooding": 278289.310819586}, "type": "Feature"}, {"bbox": [-0.3580916414300482, 39.433425224536194, -0.3580916414300482, 39.433425224536194], "geometry": {"coordinates": [-0.3580916414300482, 39.433425224536194], "type": "Point"}, "id": "34", "properties": {"Lat": 39.433425224536194, "Lon": -0.3580916414300482, "NodeID": "J35", "X_Coord": 727380.952, "Y_Coord": 4368207.134, "duration_min": 3547.0, "max_depth": 13.025549490962305, "timesteps_flooded": 3547, "total_flooding": 1019253.7133507036}, "type": "Feature"}, {"bbox": [-0.34244346195848413, 39.427994073792064, -0.34244346195848413, 39.427994073792064], "geometry": {"coordinates": [-0.34244346195848413, 39.427994073792064], "type": "Point"}, "id": "35", "properties": {"Lat": 39.427994073792064, "Lon": -0.34244346195848413, "NodeID": "J36", "X_Coord": 728745.704, "Y_Coord": 4367643.858, "duration_min": 3267.0, "max_depth": 9.783489873702115, "timesteps_flooded": 3267, "total_flooding": 633397.4418298267}, "type": "Feature"}, {"bbox": [-0.3410922891823284, 39.42757186882085, -0.3410922891823284, 39.42757186882085], "geometry": {"coordinates": [-0.3410922891823284, 39.42757186882085], "type": "Point"}, "id": "36", "properties": {"Lat": 39.42757186882085, "Lon": -0.3410922891823284, "NodeID": "J37", "X_Coord": 728863.403, "Y_Coord": 4367600.422, "duration_min": 3294.0, "max_depth": 9.660510316863748, "timesteps_flooded": 3294, "total_flooding": 64556.050312730265}, "type": "Feature"}, {"bbox": [-0.3403385099621864, 39.42727691029152, -0.3403385099621864, 39.42727691029152], "geometry": {"coordinates": [-0.3403385099621864, 39.42727691029152], "type": "Point"}, "id": "37", "properties": {"Lat": 39.42727691029152, "Lon": -0.3403385099621864, "NodeID": "J38", "X_Coord": 728929.259, "Y_Coord": 4367569.595, "duration_min": 3244.0, "max_depth": 9.432343918298578, "timesteps_flooded": 3244, "total_flooding": 66836.86750065081}, "type": "Feature"}, {"bbox": [-0.33929634037830136, 39.42686175431147, -0.33929634037830136, 39.42686175431147], "geometry": {"coordinates": [-0.33929634037830136, 39.42686175431147], "type": "Point"}, "id": "38", "properties": {"Lat": 39.42686175431147, "Lon": -0.33929634037830136, "NodeID": "J39", "X_Coord": 729020.336, "Y_Coord": 4367526.159, "duration_min": 3250.0, "max_depth": 9.424613628752418, "timesteps_flooded": 3250, "total_flooding": 118886.49613315762}, "type": "Feature"}, {"bbox": [-0.33731291392379126, 39.42637452893586, -0.33731291392379126, 39.42637452893586], "geometry": {"coordinates": [-0.33731291392379126, 39.42637452893586], "type": "Point"}, "id": "39", "properties": {"Lat": 39.42637452893586, "Lon": -0.33731291392379126, "NodeID": "J40", "X_Coord": 729192.681, "Y_Coord": 4367477.117, "duration_min": 3117.0, "max_depth": 8.990905727006622, "timesteps_flooded": 3117, "total_flooding": 113473.86412482038}, "type": "Feature"}, {"bbox": [-0.3362894392454656, 39.425896658852245, -0.3362894392454656, 39.425896658852245], "geometry": {"coordinates": [-0.3362894392454656, 39.425896658852245], "type": "Point"}, "id": "40", "properties": {"Lat": 39.425896658852245, "Lon": -0.3362894392454656, "NodeID": "J41", "X_Coord": 729282.357, "Y_Coord": 4367426.675, "duration_min": 557.0, "max_depth": 8.455545166567585, "timesteps_flooded": 557, "total_flooding": 21620.546882228762}, "type": "Feature"}], "type": "FeatureCollection"});
+        geo_json_9ef5f2afd35899e4e39f70d0bf7e7c21.setStyle(function(feature) {return feature.properties.style;});
+
+        
+    
+    geo_json_9ef5f2afd35899e4e39f70d0bf7e7c21.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["NodeID", "max_depth", "total_flooding", "duration_min"];
+    let aliases = ["Node ID", "Max Depth (m)", "Total Flood (m\u00b3)", "Duration (min)"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_9ef5f2afd35899e4e39f70d0bf7e7c21.addTo(map_70d525fc10f29e75112751896af48044);
+        
+    
+            var layer_control_50bacc0c7031251db5056b9e508bb91a_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_2ca59ca5fa492d87ddd8f0f20137041f,
+                },
+                overlays :  {
+                    "Safe Nodes" : geo_json_3f0672346db92057477bdecd92871885,
+                    "Flooded Nodes" : geo_json_9ef5f2afd35899e4e39f70d0bf7e7c21,
+                },
+            };
+            let layer_control_50bacc0c7031251db5056b9e508bb91a = L.control.layers(
+                layer_control_50bacc0c7031251db5056b9e508bb91a_layers.base_layers,
+                layer_control_50bacc0c7031251db5056b9e508bb91a_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_70d525fc10f29e75112751896af48044);
+
+        
+</script>
+</html>

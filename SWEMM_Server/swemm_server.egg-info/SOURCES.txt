@@ -1,0 +1,8 @@
+README.md
+pyproject.toml
+setup.py
+swemm_server.egg-info/PKG-INFO
+swemm_server.egg-info/SOURCES.txt
+swemm_server.egg-info/dependency_links.txt
+swemm_server.egg-info/requires.txt
+swemm_server.egg-info/top_level.txt

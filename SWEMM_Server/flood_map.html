@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c24304611718557bfef3480ddf35a78f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_c24304611718557bfef3480ddf35a78f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c24304611718557bfef3480ddf35a78f = L.map(
+                "map_c24304611718557bfef3480ddf35a78f",
+                {
+                    center: [48.8566, 2.3522],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c3e828d0d94eadbfe3e1538673c6f1a9 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c3e828d0d94eadbfe3e1538673c6f1a9.addTo(map_c24304611718557bfef3480ddf35a78f);
+        
+    
+            var marker_8b3782e3535425838fe36a09a2a1a4b6 = L.marker(
+                [48.8584, 2.3414],
+                {
+}
+            ).addTo(map_c24304611718557bfef3480ddf35a78f);
+        
+    
+        var popup_00cbf81a16c99c0b85d088efeef871c7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_828c78d367b5e428551e51b1e2da603b = $(`<div id="html_828c78d367b5e428551e51b1e2da603b" style="width: 100.0%; height: 100.0%;"><b>Location:</b> Seine River Bank<br><b>Status:</b> Minor Flooding</div>`)[0];
+                popup_00cbf81a16c99c0b85d088efeef871c7.setContent(html_828c78d367b5e428551e51b1e2da603b);
+            
+        
+
+        marker_8b3782e3535425838fe36a09a2a1a4b6.bindPopup(popup_00cbf81a16c99c0b85d088efeef871c7)
+        ;
+
+        
+    
+    
+            marker_8b3782e3535425838fe36a09a2a1a4b6.bindTooltip(
+                `<div>
+                     Seine River Bank
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0a766accf4be9f81efed9a6667df1131 = L.marker(
+                [48.8354, 2.5053],
+                {
+}
+            ).addTo(map_c24304611718557bfef3480ddf35a78f);
+        
+    
+        var popup_d428b8ba8a6336e627fef3e81dc9a4aa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6acf470b9904331844d55f086c277f9d = $(`<div id="html_6acf470b9904331844d55f086c277f9d" style="width: 100.0%; height: 100.0%;"><b>Location:</b> Marne River<br><b>Status:</b> Alert</div>`)[0];
+                popup_d428b8ba8a6336e627fef3e81dc9a4aa.setContent(html_6acf470b9904331844d55f086c277f9d);
+            
+        
+
+        marker_0a766accf4be9f81efed9a6667df1131.bindPopup(popup_d428b8ba8a6336e627fef3e81dc9a4aa)
+        ;
+
+        
+    
+    
+            marker_0a766accf4be9f81efed9a6667df1131.bindTooltip(
+                `<div>
+                     Marne River
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

@@ -1,0 +1,110 @@
+# server.py - FastMCP Server with SWMM Integration
+import os
+import asyncio
+import pandas as pd
+from threading import Thread
+from pyswmm import Simulation, Nodes
+from mcp.server.fastmcp import FastMCP
+
+# Server Configuration
+app = FastMCP("SWMM Simulation App", transport="http")
+app._port = 6274  # Requested script http
+
+
+# File Paths
+SWMM_INP_PATH = r"D:\MCP_Server\Pyswmm_project\ValenciaPyswmm\Valencia_SWMM_MODEL.inp"
+OUTPUT_DIR = r"D:\MCP_Server\Results"
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+def get_next_run_number():
+    """Get the next sequential run number for output files"""
+    existing = [f for f in os.listdir(OUTPUT_DIR) if f.startswith("SWMM_results_") and f.endswith(".csv")]
+    numbers = [int(f.split("_")[2].split(".")[0]) for f in existing if f.split("_")[2].split(".")[0].isdigit()]
+    return max(numbers, default=0) + 1
+
+@app.tool()
+def run_swmm_simulation() -> dict:
+    print(">>> SWMM tool invoked from client")
+    ...
+    """Execute SWMM simulation and save results"""
+    results = []
+    
+    with Simulation(SWMM_INP_PATH) as sim:
+        nodes = Nodes(sim)
+        for step in sim:
+            current_time = sim.current_time
+            for node in nodes:
+                results.append({
+                    "datetime": current_time.isoformat(),
+                    "node_id": node.nodeid,
+                    "depth_m": node.depth,
+                    "flooding_m3": node.flooding,
+                    "inflow_cms": node.total_inflow
+                })
+    
+    df = pd.DataFrame(results)
+    run_number = get_next_run_number()
+    base_name = f"SWMM_results_{run_number}"
+    df.to_csv(os.path.join(OUTPUT_DIR, f"{base_name}.csv"), index=False)
+    return {
+        "status": "success",
+        "message": "Simulation completed",
+        "output_file": f"{base_name}.csv"
+    }
+
+def run_server():
+    """Start the server in a background thread"""
+    try:
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        loop.run_until_complete(app.run())
+    except Exception as e:
+        print(f"Server error: {str(e)}")
+        raise
+
+if __name__ == "__main__":
+    print("SWMM Simulation Server")
+    print("=" * 40)
+    print(f"Running on port {app._port}")
+    print("Available endpoints:")
+    print("- POST /tools/test-tool/invoke")
+    print("- POST /tools/run-swmm-simulation/invoke")
+    print("\nPress Ctrl+C to stop the server")
+
+    if __name__ == "__main__":
+     print(">>> FastMCP server is initializing now")
+    app.run()  
+
+
+
+
+
+
+
+
+
+
+
+
+
+Simulation:
+import requests
+
+url = "http://localhost:6274/tools/run-swmm-simulation/invoke"  # <- must match tool route
+headers = {
+    "Authorization": "Bearer 34a4d96963a87d43fd401063bffed2ded249f8c92277761ac17a8c6eadcbd677",
+    "Content-Type": "application/json"
+}
+
+payload = {
+    "method": "run-swmm-simulation",   # <- kebab-case name (match from /tools)
+    "params": {},                      # <- no inputs
+    "jsonrpc": "2.0",
+    "id": 1
+}
+
+response = requests.post(url, headers=headers, json=payload)
+
+print("Status Code:", response.status_code)
+print("Content-Type:", response.headers.get("Content-Type"))
+print("Response Text:", response.text)

@@ -1,0 +1,489 @@
+
+  EPA STORM WATER MANAGEMENT MODEL - VERSION 5.2 (Build 5.2.4)
+  ------------------------------------------------------------
+
+  WARNING 05: minimum slope used for Conduit C5
+  WARNING 05: minimum slope used for Conduit C33
+  WARNING 05: minimum slope used for Conduit C35
+  WARNING 05: minimum slope used for Conduit C37
+  WARNING 05: minimum slope used for Conduit C38
+  WARNING 05: minimum slope used for Conduit C39
+  WARNING 05: minimum slope used for Conduit C41
+  WARNING 02: maximum depth increased for Node J4
+  WARNING 02: maximum depth increased for Node J5
+  WARNING 02: maximum depth increased for Node J9
+  WARNING 02: maximum depth increased for Node J10
+  WARNING 02: maximum depth increased for Node J11
+  WARNING 02: maximum depth increased for Node J12
+  WARNING 02: maximum depth increased for Node J16
+  WARNING 02: maximum depth increased for Node J17
+  WARNING 02: maximum depth increased for Node J20
+  WARNING 02: maximum depth increased for Node J21
+  WARNING 02: maximum depth increased for Node J23
+  WARNING 02: maximum depth increased for Node J24
+  WARNING 02: maximum depth increased for Node J25
+  WARNING 02: maximum depth increased for Node J26
+  WARNING 02: maximum depth increased for Node J36
+  WARNING 02: maximum depth increased for Node J37
+  WARNING 02: maximum depth increased for Node J38
+  WARNING 02: maximum depth increased for Node J39
+  WARNING 02: maximum depth increased for Node J40
+  WARNING 02: maximum depth increased for Node J41
+  
+  ****************
+  Analysis Options
+  ****************
+  Flow Units ............... CMS
+  Process Models:
+    Rainfall/Runoff ........ YES
+    RDII ................... NO
+    Snowmelt ............... NO
+    Groundwater ............ NO
+    Flow Routing ........... YES
+    Ponding Allowed ........ YES
+    Water Quality .......... NO
+  Infiltration Method ...... GREEN_AMPT
+  Flow Routing Method ...... DYNWAVE
+  Surcharge Method ......... EXTRAN
+  Starting Date ............ 06/28/2025 00:00:00
+  Ending Date .............. 06/28/2025 06:00:00
+  Antecedent Dry Days ...... 0.0
+  Report Time Step ......... 00:01:00
+  Wet Time Step ............ 00:01:00
+  Dry Time Step ............ 00:01:00
+  Routing Time Step ........ 20.00 sec
+  Variable Time Step ....... YES
+  Maximum Trials ........... 8
+  Number of Threads ........ 1
+  Head Tolerance ........... 0.001500 m
+  
+  
+  **************************        Volume         Depth
+  Runoff Quantity Continuity     hectare-m            mm
+  **************************     ---------       -------
+  Total Precipitation ......     41245.826        91.539
+  Evaporation Loss .........         0.000         0.000
+  Infiltration Loss ........     13935.268        30.927
+  Surface Runoff ...........     14280.868        31.694
+  Final Storage ............     13035.692        28.931
+  Continuity Error (%) .....        -0.015
+  
+  
+  **************************        Volume        Volume
+  Flow Routing Continuity        hectare-m      10^6 ltr
+  **************************     ---------     ---------
+  Dry Weather Inflow .......         0.000         0.000
+  Wet Weather Inflow .......     14272.815    142729.635
+  Groundwater Inflow .......         0.000         0.000
+  RDII Inflow ..............         0.000         0.000
+  External Inflow ..........         0.000         0.000
+  External Outflow .........      2834.801     28348.310
+  Flooding Loss ............         0.000         0.000
+  Evaporation Loss .........         0.000         0.000
+  Exfiltration Loss ........         0.000         0.000
+  Initial Stored Volume ....     22247.534    222477.661
+  Final Stored Volume ......     33695.668    336960.191
+  Continuity Error (%) .....        -0.028
+  
+  
+  *************************
+  Highest Continuity Errors
+  *************************
+  Node J35 (1.96%)
+  Node J36 (1.83%)
+  Node J13 (1.33%)
+  Node J33 (1.25%)
+  Node J29 (1.18%)
+  
+  
+  ***************************
+  Time-Step Critical Elements
+  ***************************
+  Link C25 (87.16%)
+  Link C11 (8.54%)
+  Link C16 (2.42%)
+  Link C4 (1.77%)
+  
+  
+  ********************************
+  Highest Flow Instability Indexes
+  ********************************
+  Link C38 (3)
+  Link C39 (3)
+  Link C40 (3)
+  Link C37 (3)
+  Link C36 (3)
+  
+  
+  *********************************
+  Most Frequent Nonconverging Nodes
+  *********************************
+  Convergence obtained at all time steps.
+  
+  
+  *************************
+  Routing Time Step Summary
+  *************************
+  Minimum Time Step           :     0.14 sec
+  Average Time Step           :     0.79 sec
+  Maximum Time Step           :    20.00 sec
+  % of Time in Steady State   :     0.00
+  Average Iterations per Step :     2.01
+  % of Steps Not Converging   :     0.00
+  Time Step Frequencies       :
+     20.000 -  9.564 sec      :     0.13 %
+      9.564 -  4.573 sec      :     0.07 %
+      4.573 -  2.187 sec      :     1.85 %
+      2.187 -  1.046 sec      :     6.98 %
+      1.046 -  0.500 sec      :    90.97 %
+  
+  
+  ***************************
+  Subcatchment Runoff Summary
+  ***************************
+  
+  ------------------------------------------------------------------------------------------------------------------------------
+                            Total      Total      Total      Total     Imperv       Perv      Total       Total     Peak  Runoff
+                           Precip      Runon       Evap      Infil     Runoff     Runoff     Runoff      Runoff   Runoff   Coeff
+  Subcatchment                 mm         mm         mm         mm         mm         mm         mm    10^6 ltr      CMS
+  ------------------------------------------------------------------------------------------------------------------------------
+  Catchment                 91.54       0.00       0.00      30.93      24.98       6.72      31.69   142809.51 20644.11   0.346
+  
+  
+  ******************
+  Node Depth Summary
+  ******************
+  
+  ---------------------------------------------------------------------------------
+                                 Average  Maximum  Maximum  Time of Max    Reported
+                                   Depth    Depth      HGL   Occurrence   Max Depth
+  Node                 Type       Meters   Meters   Meters  days hr:min      Meters
+  ---------------------------------------------------------------------------------
+  J1                   JUNCTION     3.04     4.75    39.40     0  04:02        4.75
+  J2                   JUNCTION     3.05     4.91    38.92     0  04:03        4.91
+  J3                   JUNCTION     3.44     5.65    38.67     0  04:04        5.65
+  J4                   JUNCTION     4.13     6.41    38.45     0  04:04        6.41
+  J5                   JUNCTION     3.67     5.34    37.14     0  04:04        5.34
+  J6                   JUNCTION     2.54     4.01    36.05     0  04:05        4.01
+  J7                   JUNCTION     3.03     4.91    35.17     0  04:08        4.91
+  J8                   JUNCTION     3.06     5.27    34.68     0  04:09        5.27
+  J9                   JUNCTION     4.29     6.84    34.21     0  04:09        6.84
+  J10                  JUNCTION     4.13     6.71    33.22     0  04:10        6.71
+  J11                  JUNCTION     4.28     6.85    32.95     0  04:10        6.85
+  J12                  JUNCTION     3.70     6.23    32.10     0  04:14        6.23
+  J13                  JUNCTION     4.23     6.89    30.59     0  04:16        6.89
+  J14                  JUNCTION     3.24     5.22    28.62     0  04:17        5.22
+  J15                  JUNCTION     2.46     4.52    26.84     0  04:19        4.52
+  J16                  JUNCTION     4.18     6.83    26.67     0  04:19        6.83
+  J17                  JUNCTION     2.85     5.00    24.44     0  04:21        5.00
+  J18                  JUNCTION     4.15     6.88    23.42     0  04:22        6.88
+  J19                  JUNCTION     2.66     4.65    20.96     0  04:24        4.65
+  J20                  JUNCTION     4.09     6.83    19.80     0  04:25        6.83
+  J21                  JUNCTION     2.97     5.33    18.24     0  04:27        5.33
+  J22                  JUNCTION     3.83     6.59    17.86     0  04:27        6.59
+  J23                  JUNCTION     4.04     6.83    17.41     0  04:28        6.83
+  J24                  JUNCTION     3.24     5.76    15.94     0  04:28        5.76
+  J25                  JUNCTION     4.00     6.76    15.45     0  04:29        6.76
+  J26                  JUNCTION     4.01     6.89    14.44     0  04:29        6.89
+  J27                  JUNCTION     4.01     6.89    14.21     0  04:29        6.89
+  J28                  JUNCTION     2.66     4.77    11.80     0  04:32        4.77
+  J29                  JUNCTION     3.92     6.89    10.30     0  04:37        6.88
+  J30                  JUNCTION     3.28     7.12    10.49     0  04:35        7.03
+  J31                  JUNCTION     3.42     7.27    10.03     0  04:44        7.24
+  J32                  JUNCTION     3.78     7.64     9.98     0  04:38        7.63
+  J33                  JUNCTION     4.69     8.62     9.18     0  04:39        8.61
+  J34                  JUNCTION     4.60     8.36     8.75     0  04:41        8.36
+  J35                  JUNCTION     4.60     8.39     8.75     0  04:41        8.39
+  J36                  JUNCTION     3.85     7.06     7.25     0  04:44        7.06
+  J37                  JUNCTION     3.87     7.19     7.30     0  04:44        7.17
+  J38                  JUNCTION     3.81     6.94     7.04     0  04:44        6.94
+  J39                  JUNCTION     3.82     6.97     7.06     0  04:43        6.97
+  J40                  JUNCTION     3.71     6.76     6.82     0  04:44        6.75
+  J41                  JUNCTION     3.19     5.61     5.64     0  04:43        5.61
+  OUT1                 OUTFALL      2.29     4.28     4.28     0  04:44        4.28
+  Storage              STORAGE     35.38    37.39    74.79     0  04:00       37.39
+  
+  
+  *******************
+  Node Inflow Summary
+  *******************
+  
+  -------------------------------------------------------------------------------------------------
+                                  Maximum  Maximum                  Lateral       Total        Flow
+                                  Lateral    Total  Time of Max      Inflow      Inflow     Balance
+                                   Inflow   Inflow   Occurrence      Volume      Volume       Error
+  Node                 Type           CMS      CMS  days hr:min    10^6 ltr    10^6 ltr     Percent
+  -------------------------------------------------------------------------------------------------
+  J1                   JUNCTION     0.000 4238.546     0  04:00           0    3.62e+04       0.553
+  J2                   JUNCTION     0.000 4235.873     0  04:01           0     3.6e+04       0.441
+  J3                   JUNCTION     0.000 4233.574     0  04:02           0    3.59e+04       0.533
+  J4                   JUNCTION     0.000 4232.033     0  04:03           0    3.57e+04       0.344
+  J5                   JUNCTION     0.000 4231.883     0  04:04           0    3.55e+04       0.346
+  J6                   JUNCTION     0.000 4231.765     0  04:04           0    3.54e+04       0.477
+  J7                   JUNCTION     0.000 4230.931     0  04:05           0    3.53e+04       0.557
+  J8                   JUNCTION     0.000 4227.522     0  04:06           0    3.51e+04       0.622
+  J9                   JUNCTION     0.000 4224.535     0  04:08           0    3.48e+04       0.603
+  J10                  JUNCTION     0.000 4224.118     0  04:09           0    3.46e+04       0.222
+  J11                  JUNCTION     0.000 4224.021     0  04:10           0    3.46e+04       0.232
+  J12                  JUNCTION     0.000 4223.954     0  04:10           0    3.45e+04       1.047
+  J13                  JUNCTION     0.000 4216.204     0  04:13           0    3.41e+04       1.344
+  J14                  JUNCTION     0.000 4213.827     0  04:16           0    3.37e+04       0.595
+  J15                  JUNCTION     0.000 4212.260     0  04:16           0    3.35e+04       0.564
+  J16                  JUNCTION     0.000 4209.787     0  04:19           0    3.33e+04       0.311
+  J17                  JUNCTION     0.000 4209.689     0  04:19           0    3.32e+04       0.521
+  J18                  JUNCTION     0.000 4207.660     0  04:21           0     3.3e+04       0.846
+  J19                  JUNCTION     0.000 4206.752     0  04:22           0    3.27e+04       0.522
+  J20                  JUNCTION     0.000 4205.138     0  04:23           0    3.26e+04       0.864
+  J21                  JUNCTION     0.000 4204.303     0  04:25           0    3.23e+04       0.302
+  J22                  JUNCTION     0.000 4202.718     0  04:26           0    3.22e+04       0.790
+  J23                  JUNCTION     0.000 4201.487     0  04:27           0    3.19e+04       0.469
+  J24                  JUNCTION     0.000 4201.266     0  04:28           0    3.18e+04       0.396
+  J25                  JUNCTION     0.000 4201.140     0  04:28           0    3.17e+04       0.507
+  J26                  JUNCTION     0.000 4201.039     0  04:29           0    3.15e+04       0.227
+  J27                  JUNCTION     0.000 4200.949     0  04:29           0    3.14e+04       0.236
+  J28                  JUNCTION     0.000 4200.887     0  04:29           0    3.13e+04       0.740
+  J29                  JUNCTION     0.000 4212.566     0  04:35           0    3.11e+04       1.196
+  J30                  JUNCTION     0.000 5410.136     0  04:38           0    3.08e+04       0.171
+  J31                  JUNCTION     0.000 4696.861     0  04:40           0    3.07e+04       0.199
+  J32                  JUNCTION     0.000 4782.131     0  04:42           0    3.06e+04       0.598
+  J33                  JUNCTION     0.000 4307.755     0  04:39           0    3.05e+04       1.271
+  J34                  JUNCTION     0.000 4229.910     0  04:40           0    3.01e+04       0.525
+  J35                  JUNCTION     0.000 4214.955     0  04:40           0       3e+04       1.998
+  J36                  JUNCTION     0.000 4153.407     0  04:41           0    2.93e+04       1.859
+  J37                  JUNCTION     0.000 4393.699     0  04:44           0    2.88e+04       0.176
+  J38                  JUNCTION     0.000 4230.579     0  04:43           0    2.87e+04       0.147
+  J39                  JUNCTION     0.000 4224.219     0  04:43           0    2.87e+04       0.268
+  J40                  JUNCTION     0.000 4148.701     0  04:44           0    2.86e+04       0.262
+  J41                  JUNCTION     0.000 4141.601     0  04:44           0    2.85e+04       0.670
+  OUT1                 OUTFALL      0.000 4140.737     0  04:44           0    2.83e+04       0.000
+  Storage              STORAGE  20644.10620644.106     0  01:30    1.43e+05    3.65e+05       0.014
+  
+  
+  **********************
+  Node Surcharge Summary
+  **********************
+  
+  Surcharging occurs when water rises above the top of the highest conduit.
+  ---------------------------------------------------------------------
+                                               Max. Height   Min. Depth
+                                   Hours       Above Crown    Below Rim
+  Node                 Type      Surcharged         Meters       Meters
+  ---------------------------------------------------------------------
+  J13                  JUNCTION        0.84          0.388        0.000
+  J18                  JUNCTION        0.82          0.381        0.000
+  J22                  JUNCTION        1.01          0.591        0.000
+  J27                  JUNCTION        1.41          0.892        0.000
+  J29                  JUNCTION        0.82          0.394        0.000
+  J30                  JUNCTION        0.23          0.618        0.000
+  J31                  JUNCTION        0.69          0.774        0.000
+  J32                  JUNCTION        0.98          1.137        0.000
+  J33                  JUNCTION        2.09          2.621        0.000
+  J34                  JUNCTION        1.75          1.862        0.000
+  J35                  JUNCTION        1.78          1.887        0.000
+  J36                  JUNCTION        0.27          0.062        0.000
+  J37                  JUNCTION        0.26          0.190        0.000
+  
+  
+  *********************
+  Node Flooding Summary
+  *********************
+  
+  Flooding refers to all water that overflows a node, whether it ponds or not.
+  --------------------------------------------------------------------------
+                                                             Total   Maximum
+                                 Maximum   Time of Max       Flood    Ponded
+                        Hours       Rate    Occurrence      Volume     Depth
+  Node                 Flooded       CMS   days hr:min    10^6 ltr    Meters
+  --------------------------------------------------------------------------
+  J13                     0.84    64.985      0  03:54      39.508     0.388
+  J18                     0.82    37.357      0  04:03      23.622     0.381
+  J22                     0.39    17.656      0  04:17       5.571     0.091
+  J27                     0.85    11.028      0  04:08       6.570     0.392
+  J29                     0.82  1110.626      0  04:39     201.053     0.394
+  J30                     0.23  1121.175      0  04:35     196.970     0.618
+  J31                     0.69   577.521      0  04:48     189.834     0.774
+  J32                     0.98   712.065      0  04:42     248.909     1.137
+  J33                     2.09   174.439      0  03:56     203.274     2.621
+  J34                     1.75   223.091      0  04:00      70.583     1.862
+  J35                     1.78   327.501      0  04:00     197.992     1.887
+  J36                     0.27   258.668      0  04:38      76.900     0.062
+  J37                     0.26   353.284      0  04:45      95.518     0.190
+  
+  
+  **********************
+  Storage Volume Summary
+  **********************
+  
+  ------------------------------------------------------------------------------------------------
+                         Average    Avg   Evap  Exfil     Maximum    Max    Time of Max    Maximum
+                          Volume   Pcnt   Pcnt   Pcnt      Volume   Pcnt     Occurrence    Outflow
+  Storage Unit           1000 m³   Full   Loss   Loss     1000 m³   Full    days hr:min        CMS
+  ------------------------------------------------------------------------------------------------
+  Storage             314880.114   88.4    0.0    0.0  332726.581   93.5       0  04:00   4238.546
+  
+  
+  ***********************
+  Outfall Loading Summary
+  ***********************
+  
+  -----------------------------------------------------------
+                         Flow       Avg       Max       Total
+                         Freq      Flow      Flow      Volume
+  Outfall Node           Pcnt       CMS       CMS    10^6 ltr
+  -----------------------------------------------------------
+  OUT1                  81.61  2512.524  4140.737   28348.180
+  -----------------------------------------------------------
+  System                81.61  2512.524  4140.737   28348.180
+  
+  
+  ********************
+  Link Flow Summary
+  ********************
+  
+  -----------------------------------------------------------------------------
+                                 Maximum  Time of Max   Maximum    Max/    Max/
+                                  |Flow|   Occurrence   |Veloc|    Full    Full
+  Link                 Type          CMS  days hr:min     m/sec    Flow   Depth
+  -----------------------------------------------------------------------------
+  C1                   CONDUIT  4235.873     0  04:01      4.93    0.63    0.81
+  C2                   CONDUIT  4233.574     0  04:02      4.53    0.54    0.88
+  C3                   CONDUIT  4232.033     0  04:03      4.00    0.54    0.97
+  C4                   CONDUIT  4231.883     0  04:04      4.50    0.19    0.84
+  C5                   CONDUIT  4231.765     0  04:04      5.05    0.98    0.78
+  C6                   CONDUIT  4230.931     0  04:05      5.34    0.44    0.74
+  C7                   CONDUIT  4227.522     0  04:06      5.00    0.63    0.85
+  C8                   CONDUIT  4224.535     0  04:08      4.38    0.51    0.94
+  C9                   CONDUIT  4224.118     0  04:09      4.30    0.11    0.97
+  C10                  CONDUIT  4224.021     0  04:10      4.48    0.81    1.00
+  C11                  CONDUIT  4223.954     0  04:10      4.50    0.33    0.93
+  C12                  CONDUIT  4216.204     0  04:13      4.48    0.83    1.00
+  C13                  CONDUIT  4213.827     0  04:16      4.96    0.57    0.90
+  C14                  CONDUIT  4212.260     0  04:16      6.01    0.91    0.81
+  C15                  CONDUIT  4209.787     0  04:19      5.15    0.37    0.88
+  C16                  CONDUIT  4209.689     0  04:19      4.93    0.13    0.84
+  C17                  CONDUIT  4207.660     0  04:21      4.90    0.56    0.92
+  C18                  CONDUIT  4206.752     0  04:22      5.21    0.31    0.86
+  C19                  CONDUIT  4205.138     0  04:23      5.07    0.52    0.89
+  C20                  CONDUIT  4204.303     0  04:25      4.82    0.48    0.87
+  C21                  CONDUIT  4202.718     0  04:26      4.74    0.53    0.94
+  C22                  CONDUIT  4201.487     0  04:27      4.46    0.81    1.00
+  C23                  CONDUIT  4201.266     0  04:28      4.60    0.23    0.90
+  C24                  CONDUIT  4201.140     0  04:28      4.56    0.59    0.98
+  C25                  CONDUIT  4201.039     0  04:29      4.24    0.05    0.98
+  C26                  CONDUIT  4200.949     0  04:29      4.46    1.00    1.00
+  C27                  CONDUIT  4200.887     0  04:29      5.39    0.18    0.90
+  C28                  CONDUIT  4212.566     0  04:35      5.05    0.57    0.90
+  C29                  CONDUIT  5410.136     0  04:38      5.74    0.74    1.00
+  C30                  CONDUIT  4696.861     0  04:40      5.57    0.67    1.00
+  C31                  CONDUIT  4782.131     0  04:42      5.51    0.30    1.00
+  C32                  CONDUIT  4307.755     0  04:39      4.57    0.62    1.00
+  C33                  CONDUIT  4229.910     0  04:40      4.49    1.14    1.00
+  C34                  CONDUIT  4214.955     0  04:40      4.47    0.48    1.00
+  C35                  CONDUIT  4153.407     0  04:41      4.41    1.12    1.00
+  C36                  CONDUIT  4393.699     0  04:44      4.33    1.17    1.00
+  C37                  CONDUIT  4230.579     0  04:43      4.49    1.14    1.00
+  C38                  CONDUIT  4224.219     0  04:43      4.20    0.83    0.99
+  C39                  CONDUIT  4148.701     0  04:44      4.40    1.12    1.00
+  C40                  CONDUIT  4141.601     0  04:44      4.62    0.50    0.88
+  C41                  CONDUIT  4140.737     0  04:44      5.41    1.12    0.82
+  C42                  CONDUIT  4092.213     0  04:00      7.78    0.17    0.67
+  C43                  CONDUIT     9.616     0  03:00     13.63    3.72    1.00
+  Orifice              ORIFICE   138.527     0  03:26                      1.00
+  
+  
+  ***************************
+  Flow Classification Summary
+  ***************************
+  
+  -------------------------------------------------------------------------------------
+                      Adjusted    ---------- Fraction of Time in Flow Class ---------- 
+                       /Actual         Up    Down  Sub   Sup   Up    Down  Norm  Inlet 
+  Conduit               Length    Dry  Dry   Dry   Crit  Crit  Crit  Crit  Ltd   Ctrl  
+  -------------------------------------------------------------------------------------
+  C1                      1.00   0.00  0.00  0.00  1.00  0.00  0.00  0.00  0.01  0.00
+  C2                      1.00   0.00  0.00  0.00  1.00  0.00  0.00  0.00  0.02  0.00
+  C3                      1.00   0.00  0.00  0.00  1.00  0.00  0.00  0.00  0.46  0.00
+  C4                      1.00   0.01  0.00  0.00  0.98  0.01  0.00  0.00  0.00  0.65
+  C5                      1.00   0.02  0.02  0.00  0.96  0.00  0.00  0.00  0.00  0.00
+  C6                      1.00   0.04  0.00  0.00  0.95  0.01  0.00  0.00  0.44  0.00
+  C7                      1.00   0.04  0.00  0.00  0.96  0.00  0.00  0.00  0.01  0.00
+  C8                      1.00   0.05  0.00  0.00  0.94  0.00  0.00  0.00  0.43  0.00
+  C9                      1.00   0.06  0.00  0.00  0.92  0.02  0.00  0.00  0.00  0.94
+  C10                     1.00   0.07  0.00  0.00  0.93  0.00  0.00  0.00  0.39  0.00
+  C11                     1.00   0.08  0.00  0.00  0.90  0.02  0.00  0.00  0.00  0.91
+  C12                     1.00   0.09  0.00  0.00  0.91  0.00  0.00  0.00  0.03  0.00
+  C13                     1.00   0.10  0.00  0.00  0.88  0.02  0.00  0.00  0.00  0.88
+  C14                     1.00   0.11  0.00  0.00  0.73  0.17  0.00  0.00  0.00  0.00
+  C15                     1.00   0.13  0.00  0.00  0.85  0.02  0.00  0.00  0.39  0.00
+  C16                     1.00   0.14  0.00  0.00  0.82  0.03  0.00  0.00  0.00  0.86
+  C17                     1.00   0.15  0.00  0.00  0.84  0.01  0.00  0.00  0.47  0.00
+  C18                     1.00   0.17  0.00  0.00  0.80  0.03  0.00  0.00  0.00  0.82
+  C19                     1.00   0.17  0.00  0.00  0.81  0.02  0.00  0.00  0.52  0.00
+  C20                     1.00   0.19  0.00  0.00  0.80  0.01  0.00  0.00  0.00  0.79
+  C21                     1.00   0.20  0.00  0.00  0.79  0.01  0.00  0.00  0.33  0.00
+  C22                     1.00   0.20  0.00  0.00  0.80  0.00  0.00  0.00  0.29  0.00
+  C23                     1.00   0.22  0.00  0.00  0.75  0.02  0.00  0.00  0.00  0.78
+  C24                     1.00   0.23  0.00  0.00  0.77  0.00  0.00  0.00  0.31  0.00
+  C25                     1.00   0.23  0.00  0.00  0.76  0.02  0.00  0.00  0.00  0.77
+  C26                     1.00   0.23  0.00  0.00  0.77  0.00  0.00  0.00  0.00  0.00
+  C27                     1.00   0.25  0.00  0.00  0.73  0.02  0.00  0.00  0.00  0.77
+  C28                     1.00   0.26  0.00  0.00  0.73  0.01  0.00  0.00  0.47  0.00
+  C29                     1.00   0.26  0.00  0.00  0.74  0.01  0.00  0.00  0.00  0.68
+  C30                     1.00   0.27  0.00  0.00  0.41  0.32  0.00  0.00  0.00  0.00
+  C31                     1.00   0.27  0.01  0.00  0.40  0.32  0.00  0.00  0.00  0.00
+  C32                     1.00   0.27  0.00  0.00  0.72  0.01  0.00  0.00  0.28  0.00
+  C33                     1.00   0.30  0.00  0.00  0.70  0.00  0.00  0.00  0.00  0.00
+  C34                     1.00   0.31  0.00  0.00  0.67  0.03  0.00  0.00  0.00  0.08
+  C35                     1.00   0.31  0.00  0.00  0.69  0.00  0.00  0.00  0.00  0.00
+  C36                     1.00   0.33  0.00  0.00  0.67  0.00  0.00  0.00  0.00  0.06
+  C37                     1.00   0.34  0.00  0.00  0.66  0.00  0.00  0.00  0.00  0.00
+  C38                     1.00   0.36  0.00  0.00  0.63  0.00  0.00  0.00  0.00  0.03
+  C39                     1.00   0.37  0.00  0.00  0.63  0.00  0.00  0.00  0.00  0.00
+  C40                     1.00   0.38  0.00  0.00  0.60  0.01  0.00  0.00  0.00  0.40
+  C41                     1.00   0.39  0.00  0.00  0.61  0.00  0.00  0.00  0.00  0.00
+  C42                     1.00   0.00  0.49  0.00  0.02  0.50  0.00  0.00  0.51  0.00
+  C43                     1.00   0.00  0.00  0.00  0.50  0.50  0.00  0.00  0.00  0.00
+  
+  
+  *************************
+  Conduit Surcharge Summary
+  *************************
+  
+  ----------------------------------------------------------------------------
+                                                           Hours        Hours 
+                         --------- Hours Full --------   Above Full   Capacity
+  Conduit                Both Ends  Upstream  Dnstream   Normal Flow   Limited
+  ----------------------------------------------------------------------------
+  C3                          0.01      0.01      0.94      0.01         0.01
+  C8                          0.01      0.01      1.37      0.01         0.01
+  C10                         1.14      1.14      1.37      0.01         0.01
+  C12                         0.49      0.49      1.38      0.01         0.01
+  C13                         0.01      0.84      0.01      0.01         0.01
+  C15                         0.01      0.01      1.40      0.01         0.01
+  C17                         0.01      0.01      1.41      0.01         0.01
+  C18                         0.01      0.82      0.01      0.01         0.01
+  C19                         0.01      0.01      1.40      0.01         0.01
+  C21                         0.01      0.01      1.01      0.01         0.01
+  C22                         1.01      1.01      1.40      0.01         0.01
+  C24                         0.01      0.01      1.40      0.01         0.01
+  C26                         1.34      1.34      1.41      0.19         0.21
+  C27                         0.01      1.41      0.01      0.01         0.01
+  C28                         0.01      0.01      1.39      0.01         0.01
+  C29                         0.23      0.82      0.23      0.01         0.10
+  C30                         0.74      0.74      0.96      0.01         0.04
+  C31                         0.69      0.69      0.98      0.01         0.01
+  C32                         1.24      1.24      2.09      0.01         0.01
+  C33                         2.08      2.09      2.08      1.09         1.13
+  C34                         1.75      1.75      1.78      0.01         0.01
+  C35                         1.54      2.09      1.54      1.09         1.09
+  C36                         0.14      0.27      0.26      0.97         0.02
+  C37                         1.49      1.55      1.51      1.07         0.75
+  C39                         1.38      1.51      1.38      1.08         0.93
+  C41                         0.01      0.01      0.01      1.08         0.01
+  C42                         0.01      0.01      1.48      0.01         0.01
+  C43                         2.99      6.00      2.99      6.00         2.99
+  
+
+  Analysis begun on:  Wed Aug 13 01:51:29 2025
+  Analysis ended on:  Wed Aug 13 01:51:29 2025
+  Total elapsed time: < 1 sec

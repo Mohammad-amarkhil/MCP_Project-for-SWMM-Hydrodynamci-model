@@ -1,0 +1,26 @@
+import requests
+
+BASE_URL = "http://localhost:6277"
+TOOL_ID = "run-swmm-simulation"  # Make sure this matches what you see in the inspector
+TOKEN = "64d65fcd48d84fdfcf6712165ebac9b064983ca698ebccb69c97e0944c918d7e"
+
+url = f"{BASE_URL}/tools/{TOOL_ID}/run"
+
+headers = {
+    "Authorization": f"Bearer {TOKEN}",
+    "Content-Type": "application/json"
+}
+
+# Send empty input if your tool doesn’t need arguments
+response = requests.post(url, headers=headers, json={})
+
+if response.status_code == 200:
+    print("Success:", response.json())
+else:
+    print(f"Error {response.status_code}: {response.text}")
+
+
+
+
+
+
