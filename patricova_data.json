@@ -1,0 +1,40 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "frequency": "High (< 25 yrs)",
+      "intensity": "High (> 80 cm)",
+      "meaning": "Very High Risk. Frequent and severe floods. Building is prohibited."
+    },
+    {
+      "level": 2,
+      "frequency": "Medium (25-100 yrs)",
+      "intensity": "High (> 80 cm)",
+      "meaning": "High Risk. Severe floods, but less common. Development is strictly restricted."
+    },
+    {
+      "level": 3,
+      "frequency": "High (< 25 yrs)",
+      "intensity": "Low (15-80 cm)",
+      "meaning": "Frequent, Low Risk. Frequent but minor floods. Risk to property, less so to life."
+    },
+    {
+      "level": 4,
+      "frequency": "Medium (25-100 yrs)",
+      "intensity": "Low (15-80 cm)",
+      "meaning": "Moderate Risk. Infrequent and minor floods. Development is possible with flood-proofing."
+    },
+    {
+      "level": 5,
+      "frequency": "Low (100-500 yrs)",
+      "intensity": "High (> 80 cm)",
+      "meaning": "Extreme Event Risk. Safe from common floods, but vulnerable to rare catastrophic events."
+    },
+    {
+      "level": 6,
+      "frequency": "Low (100-500 yrs)",
+      "intensity": "Low (15-80 cm)",
+      "meaning": "Minimal Risk. Flooding is very rare and not severe."
+    }
+  ]
+}
